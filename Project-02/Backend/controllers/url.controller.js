@@ -1,7 +1,10 @@
+require('dotenv').config()
+
 const { Url , UrlCount } = require('../models/urlShortner.model.js')
 const { generateHashId } = require('../utils/hashGenerator.utils.js')
+const process = require('process')
 
-const serverUrl = 'http://localhost:8000'
+const serverUrl = process.env.SERVER_URL 
 
 
 const urlRegister = async (req,res) => {
@@ -11,7 +14,9 @@ const urlRegister = async (req,res) => {
     
     console.log(body);  
     if(!body || !body.original_url) {
-
+        
+        console.log(body);
+        
         return res.status(400).json({'msg':'Url not found!!'})
     };
 
@@ -54,8 +59,8 @@ const getUrl = async (req,res) => {
     
     
     try {
-        const { short_url } = await req.body;
-        const response = await Url.find({short_url:short_url})
+
+        const response = await Url.find({})
 
 
         return res.json({message:"found the url" , data:response})
@@ -106,9 +111,10 @@ const urlAnalytics = async (req,res) => {
     try {
         const response = await Url.findOne({hash_id:hash_id})
         const countData = await UrlCount.findOne({url:response.id})
+        
         console.log(countData);
         
-        return res.status(200).json(countData)
+        return res.status(200).json({"analytics":countData, "metadata":response})
 
 
     } catch (error) {

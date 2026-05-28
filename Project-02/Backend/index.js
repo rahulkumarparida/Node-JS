@@ -1,9 +1,12 @@
+require('dotenv').config()
+
 const express = require('express')
 const mongoose = require('mongoose')
+const process = require('process')
 const {urlRouter ,redierectRouter} = require('./routers/url.routes.js')
 
-const PORT = 8000
-const mongo_url='mongodb://127.0.0.1:27017'
+const PORT = process.env.PORT
+const mongo_url = process.env.MONGO_URL
 const app = express()
 
 mongoose.connect(mongo_url+'/url-shortner').then((result) => {
